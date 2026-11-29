@@ -13,8 +13,8 @@
 
 到 [GitHub Releases](https://github.com/DecafDoppio/personal-file-workbench/releases/latest) 下载启动 ZIP，完整解压后再打开。需要先安装 Python 3.12。第一次启动会联网准备独立的运行环境，可能要等几分钟。
 
-- **Windows**　双击 `启动个人文件工作台.vbs`。第一次运行会在同一目录生成带蓝色图标的快捷方式。
-- **Linux / Deepin**　在项目目录运行 `bash 启动个人文件工作台.sh`。想双击打开，可以先运行 `python3 scripts/create_linux_shortcut.py`，再打开生成的 `启动个人文件工作台.desktop`。移动项目目录后，重新生成一次即可。
+- **Windows**　确认 `py -3.12 -V` 能找到 Python，再双击 `启动个人文件工作台.vbs`。第一次运行会生成带蓝色图标的快捷方式。如果只有 `python -V` 显示 3.12，也可以在项目目录运行 `python scripts/launcher.py`。
+- **Linux / Deepin**　如果 `python3 -V` 显示 3.12，在项目目录运行 `bash 启动个人文件工作台.sh`。想双击打开，可以先运行 `python3 scripts/create_linux_shortcut.py`，再打开生成的 `启动个人文件工作台.desktop`。如果系统的 `python3` 是旧版本，可以直接运行 `python3.12 scripts/launcher.py`。
 
 在设置向导中，先选存放配置和应用状态的目录，再选要管理的资料库。建议先建个临时文件夹，放几份可丢弃的样本，试试批量改名和恢复。需要打印归档或摄像头扫码时，再到「设置与维护 → 可选功能」安装。
 
