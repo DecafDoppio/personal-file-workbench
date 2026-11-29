@@ -1,0 +1,6 @@
+# Daily desktop runtime only. Printing/archive and camera scanning are
+# installed from their separate files when the user enables those features.
+PySide6-Essentials==6.8.0.2
+cryptography>=43,<51
+Pillow>=11,<13
+pywin32>=308; sys_platform == "win32"

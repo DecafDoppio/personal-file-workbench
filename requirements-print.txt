@@ -1,0 +1,5 @@
+# Optional: PDF preparation, QR overlay, WebDAV credential storage and print archive.
+pypdf>=5,<7
+qrcode[pil]>=8,<9
+reportlab>=4.2,<5
+keyring>=25,<26

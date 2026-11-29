@@ -1,0 +1,8 @@
+{
+  "plugin_id": "print-archive",
+  "name": "打印归档与扫码查询",
+  "version": "0.1.0",
+  "api_version": 1,
+  "platforms": ["windows", "linux"],
+  "permissions": ["shared-print-temp", "network-webdav", "camera-scan", "windows-print-control"]
+}

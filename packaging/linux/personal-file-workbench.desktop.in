@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=个人文件工作台
+Comment=双击启动个人文件管理、打印与归档工具
+Exec=python3 @LAUNCHER@
+Icon=@ICON@
+Terminal=false
+Categories=Utility;FileManager;
+StartupNotify=true

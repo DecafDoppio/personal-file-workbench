@@ -1,0 +1,2 @@
+# Optional: camera/QR decoding. The headless wheel avoids bundling another GUI toolkit.
+opencv-python-headless>=4.10,<5

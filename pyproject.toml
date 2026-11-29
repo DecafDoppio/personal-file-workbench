@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-file-workbench"
+version = "0.3.7"
+description = "安全、跨平台的个人文件工作台"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  # Qt Core/Gui/QML/Quick live in Essentials.  The full PySide6 meta-package
+  # also pulls in ~418 MiB of unused multimedia/web/3D Addons.
+  "PySide6-Essentials==6.8.0.2",
+  "cryptography>=43,<51",
+  "Pillow>=11,<13",
+  "pywin32>=308; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "pytest-cov>=6"]
+windows = ["pywin32>=308; sys_platform == 'win32'"]
+print = ["pypdf>=5,<7", "qrcode[pil]>=8,<9", "reportlab>=4.2,<5", "keyring>=25,<26"]
+# Headless contains QR/camera decoding without a second, unused GUI toolkit.
+scan = ["opencv-python-headless>=4.10,<5"]
+
+[project.scripts]
+pfw = "personal_file_manager.main:main"
+pfw-sample = "personal_file_manager.sample_data:main"
+pfw-broker = "personal_file_manager.broker_service:main"
+pfw-build-update = "personal_file_manager.update_package:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+personal_file_manager = ["qml/*.qml", "assets/*.png", "assets/*.ico", "assets/icons/*.svg", "assets/icons/LICENSE", "print_plugin/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
